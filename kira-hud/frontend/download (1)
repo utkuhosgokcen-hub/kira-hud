@@ -1,0 +1,8 @@
+# No frontend env vars by default: API calls use relative /api paths via the Vite
+# proxy. Add VITE_-prefixed vars here if the app ever needs build-time config.
+#
+# Optional backend overrides (leave empty to keep same-origin /api and /api/ws):
+#   VITE_API_URL=https://api.example.com/api      (full REST base, incl. /api prefix)
+#   VITE_WS_URL=wss://api.example.com/api/ws      (full WebSocket URL)
+VITE_API_URL=
+VITE_WS_URL=

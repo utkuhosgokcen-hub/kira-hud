@@ -15,6 +15,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- Global error catcher: plain script, runs before the React bundle so blank-screen errors stay visible -->
+    <script src="/kira-error-catcher.js"></script>
   </head>
   <body>
     <div id="root"></div>
