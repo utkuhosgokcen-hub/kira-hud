@@ -54,6 +54,13 @@ export const kiraApi = {
 };
 
 // ---- live link status (WebSocket) ----
+/** VITE_WS_URL (full URL, e.g. wss://api.example.com/api/ws) wins; unset/empty → same-origin /api/ws. */
+function wsUrl(): string {
+  const override = (import.meta.env.VITE_WS_URL ?? "").trim();
+  if (override) return override;
+  const proto = window.location.protocol === "https:" ? "wss" : "ws";
+  return `${proto}://${window.location.host}/api/ws`;
+}
 type LinkStatus = "connecting" | "live" | "offline";
 let linkStatus: LinkStatus = "connecting";
 const linkListeners = new Set<() => void>();
@@ -147,8 +154,7 @@ export function useKiraBridge() {
     let attempts = 0;
     const connect = () => {
       setLink("connecting");
-      const proto = window.location.protocol === "https:" ? "wss" : "ws";
-      ws = new WebSocket(`${proto}://${window.location.host}/api/ws`);
+      ws = new WebSocket(wsUrl());
       ws.onopen = () => {
         attempts = 0;
         setLink("live");
