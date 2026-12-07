@@ -26,7 +26,7 @@ body {
   color: var(--foreground);
   overflow-x: hidden;
   min-height: 100dvh;
-  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  padding-bottom: max(4.5rem, env(safe-area-inset-bottom));
 }
 
 /* ---------- KIRA HUD ---------- */
@@ -248,18 +248,18 @@ body {
   max-height: none;
 }
 
+.kira-glass svg,
 button svg,
 a svg,
 [role="button"] svg {
-  width: 1rem;
-  height: 1rem;
+  width: 1rem !important;
+  height: 1rem !important;
+  min-width: 1rem;
+  min-height: 1rem;
+  max-width: 1rem !important;
+  max-height: 1rem !important;
   flex-shrink: 0;
-}
-
-.kira-glass svg {
-  width: 1.15rem;
-  height: 1.15rem;
-  flex-shrink: 0;
+  display: inline-block;
 }
 
 button,
