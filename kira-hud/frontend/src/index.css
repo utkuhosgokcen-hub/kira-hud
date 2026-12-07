@@ -122,3 +122,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .kira-spin, .kira-spin-rev, .kira-breathe, .kira-ripple, .kira-wave, .kira-halo { animation-duration: 20s; }
 }
+
+/* ---------- MOBILE & ICON FIXES ---------- */
+.kira-core svg {
+  max-width: none;
+  max-height: none;
+}
+
+button svg,
+a svg,
+[role="button"] svg {
+  width: 1rem;
