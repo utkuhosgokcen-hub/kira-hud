@@ -36,6 +36,7 @@ body {
     radial-gradient(800px 500px at 10% 90%, rgba(14, 116, 144, 0.10), transparent 60%),
     #070B14;
 }
+
 .kira-grid {
   background-image:
     linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
@@ -43,6 +44,7 @@ body {
   background-size: 44px 44px;
   mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
 }
+
 .kira-glass {
   background: rgba(13, 22, 43, 0.78);
   backdrop-filter: blur(20px) saturate(140%);
@@ -53,23 +55,42 @@ body {
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(125, 211, 252, 0.06);
   transition: border-color 300ms ease, box-shadow 300ms ease;
 }
+
 .kira-glass:hover {
   border-color: rgba(56, 189, 248, 0.32);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), 0 0 24px rgba(56, 189, 248, 0.08), inset 0 1px 0 rgba(125, 211, 252, 0.08);
 }
+
 .kira-logo {
   background: linear-gradient(90deg, #38BDF8, #E0F2FE 50%, #7DD3FC);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.kira-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
-.kira-scroll::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.25); border-radius: 4px; }
-.kira-scroll { scrollbar-width: thin; scrollbar-color: rgba(56, 189, 248, 0.25) transparent; }
+
+.kira-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.kira-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.25);
+  border-radius: 4px;
+}
+
+.kira-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.25) transparent;
+}
 
 /* context: night dims the whole HUD */
-[data-context="night"] .kira-dim { filter: brightness(0.78) saturate(0.85); }
-[data-context="night"] .kira-bg { background: radial-gradient(1000px 600px at 50% 30%, rgba(56, 189, 248, 0.04), transparent 60%), #05080F; }
+[data-context="night"] .kira-dim {
+  filter: brightness(0.78) saturate(0.85);
+}
+
+[data-context="night"] .kira-bg {
+  background: radial-gradient(1000px 600px at 50% 30%, rgba(56, 189, 248, 0.04), transparent 60%), #05080F;
+}
 
 /* reactor core: driven by CSS vars set per state */
 .kira-core {
@@ -79,48 +100,145 @@ body {
   --spin2: 38s;
   --glow: 0.35;
 }
-.kira-core[data-state="listening"] { --core: #34D399; --breath: 1.6s; --spin: 24s; --spin2: 16s; --glow: 0.6; }
-.kira-core[data-state="speaking"] { --core: #7DD3FC; --breath: 0.9s; --spin: 18s; --spin2: 12s; --glow: 0.7; }
-.kira-core[data-state="focus"] { --core: #F43F5E; --breath: 2.4s; --spin: 10s; --spin2: 7s; --glow: 0.55; }
-.kira-core * { transition: stroke 600ms ease, fill 600ms ease, opacity 600ms ease, stop-color 600ms ease; }
+
+.kira-core[data-state="listening"] {
+  --core: #34D399;
+  --breath: 1.6s;
+  --spin: 24s;
+  --spin2: 16s;
+  --glow: 0.6;
+}
+
+.kira-core[data-state="speaking"] {
+  --core: #7DD3FC;
+  --breath: 0.9s;
+  --spin: 18s;
+  --spin2: 12s;
+  --glow: 0.7;
+}
+
+.kira-core[data-state="focus"] {
+  --core: #F43F5E;
+  --breath: 2.4s;
+  --spin: 10s;
+  --spin2: 7s;
+  --glow: 0.55;
+}
+
+.kira-core * {
+  transition: stroke 600ms ease, fill 600ms ease, opacity 600ms ease, stop-color 600ms ease;
+}
 
 .kira-halo {
   background: radial-gradient(circle, color-mix(in srgb, var(--core) calc(var(--glow) * 100%), transparent) 0%, transparent 62%);
   animation: kira-breathe var(--breath) ease-in-out infinite;
   transition: background 600ms ease;
 }
-.kira-spin { animation: kira-spin var(--spin) linear infinite; transform-origin: 50% 50%; transform-box: view-box; }
-.kira-spin-rev { animation: kira-spin var(--spin2) linear infinite reverse; transform-origin: 50% 50%; transform-box: view-box; }
-.kira-breathe { animation: kira-breathe var(--breath) ease-in-out infinite; transform-origin: 50% 50%; transform-box: view-box; }
-.kira-ripple { animation: kira-ripple 1.8s ease-out infinite; transform-origin: 50% 50%; transform-box: view-box; }
-.kira-wave { animation: kira-wave 0.7s ease-in-out infinite; transform-origin: 50% 50%; transform-box: fill-box; }
-.kira-blink { animation: kira-blink 2s ease-in-out infinite; }
-.kira-rise { animation: kira-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
-@keyframes kira-spin { to { transform: rotate(360deg); } }
+.kira-spin {
+  animation: kira-spin var(--spin) linear infinite;
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+}
+
+.kira-spin-rev {
+  animation: kira-spin var(--spin2) linear infinite reverse;
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+}
+
+.kira-breathe {
+  animation: kira-breathe var(--breath) ease-in-out infinite;
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+}
+
+.kira-ripple {
+  animation: kira-ripple 1.8s ease-out infinite;
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+}
+
+.kira-wave {
+  animation: kira-wave 0.7s ease-in-out infinite;
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+}
+
+.kira-blink {
+  animation: kira-blink 2s ease-in-out infinite;
+}
+
+.kira-rise {
+  animation: kira-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes kira-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes kira-breathe {
-  0%, 100% { transform: scale(0.95); opacity: 0.82; }
-  50% { transform: scale(1.06); opacity: 1; }
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.82;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
 }
+
 @keyframes kira-ripple {
-  0% { transform: scale(0.55); opacity: 0.7; }
-  100% { transform: scale(1.25); opacity: 0; }
+  0% {
+    transform: scale(0.55);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
 }
+
 @keyframes kira-wave {
-  0%, 100% { transform: scaleY(0.35); }
-  50% { transform: scaleY(1); }
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
 }
+
 @keyframes kira-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
+
 @keyframes kira-rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kira-spin, .kira-spin-rev, .kira-breathe, .kira-ripple, .kira-wave, .kira-halo { animation-duration: 20s; }
+  .kira-spin,
+  .kira-spin-rev,
+  .kira-breathe,
+  .kira-ripple,
+  .kira-wave,
+  .kira-halo {
+    animation-duration: 20s;
+  }
 }
 
 /* ---------- MOBILE & ICON FIXES ---------- */
@@ -133,3 +251,23 @@ button svg,
 a svg,
 [role="button"] svg {
   width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.kira-glass svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+button,
+[role="button"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
