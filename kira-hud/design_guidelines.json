@@ -1,0 +1,256 @@
+{
+  "project_name": "KIRA AI Assistant Web HUD & Mobile Control",
+  "app_type": "dashboard",
+  "theme": "dark",
+  "ui_language": "tr",
+  "persona": "E1 Futuristic Tactical Minimalism & Crystal Sci-Fi HUD. High-precision personal AI companion interface inspired by modern cyber-reactors, tactile telemetry panels, and luminous frosted glass surfaces.",
+  "entry_surfaces": {
+    "/": "futuristic HUD dashboard — top context telemetry bar, centered luminous pulsing arc-reactor core with KIRA typography, surrounding modular glass cards (Weather, Mail, News, Timeline, Draft, Quick Notes), and bottom command bar with microphone"
+  },
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#070B14",
+        "on_bg": "#F0F6FC",
+        "on_bg_muted": "#8BA2C4",
+        "roles": {
+          "link": "#38BDF8",
+          "error": "#F87171",
+          "success": "#34D399",
+          "warning": "#FBBF24"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#0D1527",
+        "on_bg": "#F0F6FC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "border": "#1E293B",
+          "border_glow": "rgba(56, 189, 248, 0.25)"
+        }
+      },
+      {
+        "name": "glass_card",
+        "kind": "glass",
+        "contrast_against": "#0B1220",
+        "guarantee": "backdrop-blur-xl bg-[#0D162B]/75 border border-[#38BDF8]/20 shadow-[0_8px_32px_rgba(0,0,0,0.4)]",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "highlight": "#7DD3FC",
+          "accent_subtle": "rgba(56, 189, 248, 0.12)"
+        }
+      },
+      {
+        "name": "core_stage",
+        "kind": "solid",
+        "bg": "#060A12",
+        "on_bg": "#E0F2FE",
+        "on_bg_muted": "#7DD3FC"
+      },
+      {
+        "name": "badge_active",
+        "kind": "solid",
+        "bg": "#0369A1",
+        "on_bg": "#E0F2FE",
+        "on_bg_muted": "#BAE6FD"
+      },
+      {
+        "name": "command_dock",
+        "kind": "solid",
+        "bg": "#09101E",
+        "on_bg": "#F0F6FC",
+        "on_bg_muted": "#64748B"
+      }
+    ],
+    "palette": {
+      "bg_void": "#070B14",
+      "bg_panel": "#0D1527",
+      "cyan_primary": "#38BDF8",
+      "cyan_light": "#7DD3FC",
+      "cyan_glow": "rgba(56, 189, 248, 0.35)",
+      "accent_emerald": "#34D399",
+      "accent_amber": "#FBBF24",
+      "accent_rose": "#F87171",
+      "border_dim": "#17233B",
+      "border_bright": "#38BDF8",
+      "text_bright": "#FFFFFF",
+      "text_body": "#E2E8F0",
+      "text_muted": "#8BA2C4"
+    },
+    "accent": "#38BDF8",
+    "on_accent": "#070B14"
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Orbitron', 'Space Grotesk', 'Sora', sans-serif",
+      "body": "'DM Sans', 'Inter', sans-serif",
+      "mono": "'JetBrains Mono', 'Geist Mono', monospace"
+    },
+    "scale_px": {
+      "display": 52,
+      "h1": 38,
+      "h2": 28,
+      "h3": 20,
+      "body": 16,
+      "caption": 14
+    },
+    "rules": [
+      "KIRA Brand title: Tracking-[0.25em] uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-200 to-sky-300",
+      "Section Labels and Telemetry Headers: Uppercase font-mono tracking-[0.18em] text-xs text-sky-400/80",
+      "Data metrics & numbers: font-mono tabular-nums font-semibold"
+    ]
+  },
+  "reactor_core_design": {
+    "concept": "Modern, sleek, minimalist concentric cybernetic energy rings with dynamic SVG/Canvas particle breath and state transitions.",
+    "states": {
+      "idle": {
+        "label": "Beklemede (Idle)",
+        "color": "#38BDF8",
+        "pulse_speed": "4s",
+        "glow_intensity": "low",
+        "status_text": "KIRA Hazır — Sistemler Nominal",
+        "particle_count": 12
+      },
+      "listening": {
+        "label": "Dinliyor (Listening)",
+        "color": "#34D399",
+        "pulse_speed": "1.5s",
+        "glow_intensity": "high",
+        "status_text": "Sizi Dinliyor...",
+        "particle_count": 28
+      },
+      "speaking": {
+        "label": "Konuşuyor (Speaking)",
+        "color": "#7DD3FC",
+        "pulse_speed": "0.8s",
+        "glow_intensity": "dynamic_wave",
+        "status_text": "Yanıt Aktarılıyor (Sesli Sentez)...",
+        "particle_count": 35
+      },
+      "focus_game": {
+        "label": "Odak & Oyun (Focus/Game)",
+        "color": "#F43F5E",
+        "pulse_speed": "2.2s",
+        "glow_intensity": "intense_tactical",
+        "status_text": "Düşük Gecikme & Yüksek Performans Modu",
+        "particle_count": 24
+      }
+    },
+    "animation_layers": [
+      "Outermost orbital tick-marks ring with subtle counter-rotation",
+      "Middle segmented energy ring with glowing gap arcs and rotating dashes",
+      "Inner cyan gradient energy orb pulsing with scale [0.95, 1.06]",
+      "Center luminous point with SVG radar wave ripple effect",
+      "KIRA logotype sitting directly below with glowing cyan underline"
+    ]
+  },
+  "layout_architecture": {
+    "viewport_strategy": "100vh HUD layout on desktop with zero body scroll or smooth scrollable grid, and responsive bottom-docked one-handed ergonomics on mobile.",
+    "desktop_grid": {
+      "header": "Fixed top HUD status telemetry bar with context switcher (Normal, Oyun, Çalışma, Gece) + connectivity indicators (PC Bağlı, Mobil Köprü, Ses/Kilit)",
+      "main_canvas": "3-column asymmetric layout: Left Column (Weather Card + Mail Summary), Center Column (Live Concentric Arc-Reactor Core + Active State Switcher + Quick Actions / Pending Draft), Right Column (News Summary with General/City tabs + System Actions Timeline + Phone Sync)",
+      "footer": "Floating frosted Command Dock with speech-to-text mic trigger, quick command chips, and terminal feedback stream"
+    },
+    "mobile_grid": {
+      "stack_mode": "Single column vertical tabbed or swipeable layout",
+      "core_position": "Compact centered reactor widget with live mode toggle pills",
+      "bottom_dock": "Thumb-friendly command bar & big mic button for one-handed operation"
+    }
+  },
+  "card_specifications": [
+    {
+      "id": "weather_card",
+      "title": "Günlük Hava Raporu",
+      "features": [
+        "Sıcaklık (örn: 19°C), Nem, Rüzgar hızı (km/s), Yağış olasılığı",
+        "Hava durumu simgesi (Güneşli, Parçalı Bulutlu, Yağmurlu animasyonlu)",
+        "KIRA Tavsiye Notu: 'Hava serinliyor, dışarı çıkarken hafif bir ceket almayı unutma.'"
+      ],
+      "test_id": "weather-summary-card"
+    },
+    {
+      "id": "mail_card",
+      "title": "Günlük Mail Özeti",
+      "features": [
+        "Okunmamış ve öncelikli mailler listesi (Kimden, Konu, Özet)",
+        "Aksiyon butonları: 'Sesli Oku' (Web Speech API tr-TR) ve 'Taslak Hazırla'",
+        "Okundu ve arşivleme simülasyonu"
+      ],
+      "test_id": "mail-summary-card"
+    },
+    {
+      "id": "news_card",
+      "title": "Günlük Haber Özeti",
+      "features": [
+        "Kategori sekmesi: 'Genel Gündem' ve 'Şehir (İstanbul/Ankara/İzmir)'",
+        "3-4 maddelik özet haber listesi (Teknoloji, Finans, Şehir Yaşamı)",
+        "'Hepsini Sesli Dinle' butonu ile konuşma sentezi oynatma"
+      ],
+      "test_id": "news-summary-card"
+    },
+    {
+      "id": "system_actions_timeline",
+      "title": "Son Sistem Aksiyonları",
+      "features": [
+        "PC ve bağlam işlemlerinin zaman çizelgesi (örn: 'Oyun modu başlatıldı', 'GPU sıcaklığı optimize edildi', 'Yedekleme tamamlandı')",
+        "Zaman damgası + Başarı/Uyarı ikonları"
+      ],
+      "test_id": "system-actions-timeline"
+    },
+    {
+      "id": "message_draft_card",
+      "title": "Onay Bekleyen Mesaj Taslağı",
+      "features": [
+        "Hedef platform rozeti (WhatsApp / Instagram / Slack)",
+        "Kime ve mesaj içeriği kartı",
+        "Aksiyon butonları: 'Onayla ve Gönder', 'Düzenle', 'İptal Et'",
+        "Onaylama sonrası aksiyon bildirim toast uyarısı ve timeline'a yazılması"
+      ],
+      "test_id": "pending-message-draft-card"
+    },
+    {
+      "id": "phone_sync_card",
+      "title": "Telefon Bildirim & Hızlı Not",
+      "features": [
+        "Telefona anlık bildirim gönderme simülasyonu (Bildirim başlığı + metin)",
+        "Hızlı not / komut defteri akışı (Eklenen notlar anında listelenir)",
+        "Telefon pil durumu ve bağlantı ping göstergesi"
+      ],
+      "test_id": "phone-sync-card"
+    }
+  ],
+  "speech_and_audio_integration": {
+    "engine": "Browser native Web Speech API (window.speechSynthesis & webkitSpeechRecognition / SpeechRecognition)",
+    "lang": "tr-TR",
+    "voice_feedback": "Sesli oku butonlarına basıldığında KIRA'nın çekirdeği otomatik olarak 'speaking' durumuna geçer, konuşma bitince 'idle' durumuna döner.",
+    "mic_recognition": "Mikrofon butonuna tıklandığında 'listening' durumuna geçer, söylenen Türkçe komut komut kutusuna aktarılır ve aksiyon günlüğüne (feed) işlenir."
+  },
+  "state_and_backend_architecture": {
+    "central_state": "Tek merkezi JSON / React state deposu (`kiraState`), tüm kartları ve çekirdek durumunu besler.",
+    "event_listeners": [
+      "window.addEventListener('message', (event) => { ... }) ile postMessage üzerinden dış dünyadan komut / veri enjeksiyonu",
+      "Simüle edilmiş gerçek zamanlı telemetry (CPU/GPU, Ağ, Saat, Ping) canlı sayacı",
+      "Hızlı komut geçmişi (Command Log Feed) ile kullanıcının girdiği her eylemin kayıt altına alınması"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "1. App.tsx ve ana bileşenlerde Türkçe (tr-TR) dilini kullanın.",
+    "2. KIRA arayüzü geleneksel sohbet kutusu (chat bubble) DEĞİLDİR. Şık bir bilim-kurgu HUD (Heads-Up Display) ve operasyonel kontrol merkezidir.",
+    "3. Ortadaki reaktör çekirdeği (ReactorCore.tsx) eşmerkezli halkalar, SVG ışık çizgileri ve CSS pulse/spin animasyonları ile hayat bulmalıdır. 4 durumu da (idle, listening, speaking, focus_game) kullanıcı manuel butonlarla veya ses aksiyonlarıyla test edebilmelidir.",
+    "4. Web Speech API (tr-TR) entegre edin: Haberleri ve mailleri sesli okutun (`window.speechSynthesis`), mikrofona basıldığında ses tanımayı başlatın (`webkitSpeechRecognition`).",
+    "5. Üst bar: Bağlam modları (Normal, Oyun, Çalışma, Gece), PC Bağlı, Mobil Köprü, Sesli Kilit durumlarını interaktif yapın.",
+    "6. Tüm butonlarda, inputlarda ve kartlarda `data-testid` özniteliklerini eksiksiz ekleyin.",
+    "7. Kartların arkasında derin gece mavisi (#070B14) zemin üzerinde cam efekti (backdrop-blur-xl bg-[#0D162B]/75 border border-[#38BDF8]/20) kullanın."
+  ],
+  "universal_guidelines_for_main_agent": [
+    "No generic centered templates. Use asymmetric bento HUD layout.",
+    "Ensure high contrast on all text elements (>4.5:1 against dark backgrounds).",
+    "Include responsive mobile controls with one-handed reachable bottom bar.",
+    "Add sonner toast notifications for user interactions (e.g. 'Mesaj WhatsApp üzerinden gönderildi', 'Telefona bildirim iletildi')."
+  ]
+}
