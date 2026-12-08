@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 175" width="220" height="175" fill="none">
+  <defs>
+    <radialGradient id="natGlow2" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.6" />
+      <stop offset="70%" stop-color="#0369A1" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <circle cx="110" cy="64" r="52" fill="url(#natGlow2)" />
+  <path d="M80 78 C78 52, 98 36, 126 36 C126 62, 110 80, 80 78 Z" stroke="#E0F2FE" stroke-width="2.2" fill="#38BDF8" fill-opacity="0.16" />
+  <path d="M92 68 C104 58, 114 48, 122 40" stroke="#BAE6FD" stroke-width="1.6" stroke-linecap="round" />
+
+  <text x="110" y="148" font-family="&#39;Segoe UI&#39;, system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="6" text-anchor="middle" fill="#F8FAFC">
+    KIRA
+  </text>
+</svg>
