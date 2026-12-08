@@ -116,10 +116,16 @@ export function ReactorCore({ state, className }: { state: CoreState; className?
 
         {/* breathing orb */}
         <g className="kira-breathe">
-          <circle cx={C} cy={C} r={76} fill="url(#kira-orb)" opacity={0.55} />
-          <circle cx={C} cy={C} r={44} fill="none" strokeWidth={1.5} opacity={0.9} style={stroke} />
-          <circle cx={C} cy={C} r={30} fill="url(#kira-orb)" />
-          <circle cx={C} cy={C} r={7} fill="#F0F9FF" />
+          <circle cx={C} cy={C} r={76} fill="url(#kira-orb)" opacity={0.35} />
+          <circle cx={C} cy={C} r={48} fill="none" strokeWidth={1.5} opacity={0.75} style={stroke} />
+          <image
+            href="/kira_logo.svg"
+            x={C - 42}
+            y={C - 42}
+            width={84}
+            height={84}
+            preserveAspectRatio="xMidYMid meet"
+          />
         </g>
       </svg>
     </div>
